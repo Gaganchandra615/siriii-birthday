@@ -75,7 +75,7 @@ export default function FinalScreen({
           style={{ position: 'absolute', bottom: '92px', left: 'clamp(18px, 6vw, 56px)', opacity: 0.65 }}
         />
 
-        <div style={{ position: 'relative', zIndex: 2, maxWidth: '580px', margin: '0 auto' }}>
+        <div style={{ position: 'relative', maxWidth: '580px', margin: '0 auto' }}>
           {/* Teddy holding heart */}
           <motion.img
             src={teddyHeartImg}

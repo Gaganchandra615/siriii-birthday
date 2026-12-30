@@ -121,7 +121,7 @@ export function MusicToggle({ isPlaying, onToggle }) {
         <span />
       </span>
       {isPlaying ? <Volume2 size={14} color="#5A86AC" /> : <VolumeX size={14} color="#938982" />}
-      <span>{isPlaying ? 'Music On' : 'Music Off'}</span>
+      <span className="music-pill-label">{isPlaying ? 'Music On' : 'Music Off'}</span>
     </button>
   );
 }

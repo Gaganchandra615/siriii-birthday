@@ -315,7 +315,8 @@ export default function WelcomeScreen({
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  height: '100%'
+                  height: '100%',
+                  mixBlendMode: 'multiply'
                 }}
               >
                 <img
@@ -489,13 +490,13 @@ export default function WelcomeScreen({
 
         {/* Subtle botanical vignette at bottom edge of card */}
         {bouquetImg && (
-          <div style={{ marginTop: '10px', opacity: 0.72, display: 'flex', justifyContent: 'center' }}>
+          <div style={{ marginTop: '10px', display: 'flex', justifyContent: 'center' }}>
             <img
               src={bouquetImg}
               alt=""
               aria-hidden="true"
               className="watercolor-asset"
-              style={{ width: 'min(220px, 68%)', height: 'auto', objectFit: 'contain' }}
+              style={{ width: 'min(220px, 68%)', height: 'auto', objectFit: 'contain', opacity: 0.78 }}
             />
           </div>
         )}

@@ -129,8 +129,7 @@ export default function BirthdayCake({ cakeImg }) {
               borderRadius: '50%',
               background:
                 'radial-gradient(circle, rgba(255, 224, 152, 0.5) 0%, rgba(255, 210, 140, 0.16) 52%, transparent 74%)',
-              pointerEvents: 'none',
-              zIndex: 1
+              pointerEvents: 'none'
             }}
           />
 
@@ -143,8 +142,7 @@ export default function BirthdayCake({ cakeImg }) {
               width: '100%',
               height: '100%',
               objectFit: 'contain',
-              position: 'relative',
-              zIndex: 2
+              position: 'relative'
             }}
           />
 

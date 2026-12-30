@@ -414,13 +414,13 @@ export default function GiftScreen({ bouquetImg, onOpenComplete }) {
         </button>
 
         {bouquetImg && (
-          <div style={{ marginTop: '24px', opacity: 0.65, display: 'flex', justifyContent: 'center' }}>
+          <div style={{ marginTop: '24px', display: 'flex', justifyContent: 'center' }}>
             <img
               src={bouquetImg}
               alt=""
               aria-hidden="true"
               className="watercolor-asset"
-              style={{ width: 'min(240px, 74%)', height: 'auto' }}
+              style={{ width: 'min(240px, 74%)', height: 'auto', opacity: 0.74 }}
             />
           </div>
         )}

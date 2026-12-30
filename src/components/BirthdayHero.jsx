@@ -126,15 +126,7 @@ export default function BirthdayHero({
           src={balloonsImg}
           alt=""
           aria-hidden="true"
-          className="watercolor-asset float-sway"
-          style={{
-            position: 'absolute',
-            top: '8px',
-            right: 'clamp(-18px, -1vw, 12px)',
-            width: 'clamp(108px, 18vw, 178px)',
-            opacity: 0.88,
-            zIndex: 1
-          }}
+          className="watercolor-asset float-sway hero-balloons"
         />
 
         {/* Small delicate sparkle accents */}
@@ -152,7 +144,7 @@ export default function BirthdayHero({
         />
 
         {/* Hero Typography */}
-        <div style={{ position: 'relative', zIndex: 2, maxWidth: '620px', margin: '0 auto' }}>
+        <div style={{ position: 'relative', maxWidth: '620px', margin: '0 auto' }}>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px' }}>
             <RibbonBow width={46} color="#F2B8C6" />
           </div>
