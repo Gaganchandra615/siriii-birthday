@@ -12,13 +12,6 @@ const COMPLIMENTS = [
   'Stay the same lovely person always! 🌸'
 ];
 
-const LOVE_NOTES = [
-  'Sending the warmest birthday hug your way! 🫶',
-  'You make ordinary days feel brighter! 💙',
-  'So lucky to have you as a friend! 💗',
-  'Wishing you endless laughter today! ✨'
-];
-
 const TEDDY_NOTES = [
   'Hiii Siriii! Have the happiest birthday! 💙',
   'Sending you a big cozy bear hug! 🥹',
@@ -132,10 +125,6 @@ export default function InteractiveSurprises({ teddyWelcomeImg, teddyHappyImg })
   const [teddyClicks, setTeddyClicks] = useState(0);
   const [teddyBurstKey, setTeddyBurstKey] = useState(0);
 
-  // Send Some Love state
-  const [loveCount, setLoveCount] = useState(0);
-  const [loveKey, setLoveKey] = useState(0);
-
   // Flower garden state
   const [bloomedIds, setBloomedIds] = useState([]);
   const [butterflies, setButterflies] = useState([]);
@@ -153,19 +142,6 @@ export default function InteractiveSurprises({ teddyWelcomeImg, teddyHappyImg })
       originX: (rect.left + rect.width / 2) / window.innerWidth,
       originY: (rect.top + rect.height / 2) / window.innerHeight,
       count: 10
-    });
-  };
-
-  const handleSendLove = (e) => {
-    setLoveCount((c) => c + 1);
-    setLoveKey((k) => k + 1);
-    soundEngine.playSparkleChime();
-
-    const rect = e.currentTarget.getBoundingClientRect();
-    launchFloatingHearts({
-      originX: (rect.left + rect.width / 2) / window.innerWidth,
-      originY: (rect.top + rect.height / 2) / window.innerHeight,
-      count: 24
     });
   };
 
@@ -222,14 +198,8 @@ export default function InteractiveSurprises({ teddyWelcomeImg, teddyHappyImg })
         <FloralDivider />
       </motion.div>
 
-      {/* 2x2 Editorial Scrapbook Bento Grid */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-          gap: 'clamp(18px, 3vw, 26px)'
-        }}
-      >
+      {/* Clean 2-up top + 1-wide bottom editorial scrapbook grid */}
+      <div className="surprises-grid">
         {/* 1. Interactive Teddy */}
         <motion.div
           className="stationery-card"
@@ -276,7 +246,8 @@ export default function InteractiveSurprises({ teddyWelcomeImg, teddyHappyImg })
               height: '164px',
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'center'
+              justifyContent: 'center',
+              mixBlendMode: 'multiply'
             }}
           >
             <motion.img
@@ -333,7 +304,7 @@ export default function InteractiveSurprises({ teddyWelcomeImg, teddyHappyImg })
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                style={{ fontSize: '1.26rem', color: 'var(--blue-ink)' }}
+                style={{ fontSize: '1.28rem', color: 'var(--blue-ink)' }}
               >
                 {teddyClicks === 0
                   ? 'Psst... tap me! 🐾'
@@ -343,7 +314,7 @@ export default function InteractiveSurprises({ teddyWelcomeImg, teddyHappyImg })
           </div>
         </motion.div>
 
-        {/* 2. Send Some Love */}
+        {/* 2. Random Compliments */}
         <motion.div
           className="stationery-card"
           initial={{ opacity: 0, y: 22 }}
@@ -354,7 +325,7 @@ export default function InteractiveSurprises({ teddyWelcomeImg, teddyHappyImg })
             padding: '28px 22px 26px',
             textAlign: 'center',
             position: 'relative',
-            background: 'linear-gradient(180deg, #fffcfd 0%, #fdf4f6 100%)',
+            background: 'linear-gradient(180deg, #fffefb 0%, #f7f3fb 100%)',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -363,102 +334,98 @@ export default function InteractiveSurprises({ teddyWelcomeImg, teddyHappyImg })
         >
           <span
             className="washi-tape washi-pink"
-            style={{ top: '-10px', right: '24px', transform: 'rotate(5deg)', width: '68px' }}
+            style={{ top: '-10px', right: '28px', transform: 'rotate(4deg)', width: '68px' }}
           />
           <div>
             <h3 className="display-title" style={{ fontSize: '1.52rem', marginBottom: '4px' }}>
-              A Little Jar of Love
+              Little Note Cards
             </h3>
             <p style={{ fontSize: '0.86rem', color: 'var(--ink-muted)' }}>
-              Tap whenever you need extra warmth
+              A gentle reminder made just for you
             </p>
           </div>
 
+          {/* Stacked stationery reveal card */}
           <div
             style={{
-              height: '124px',
+              position: 'relative',
+              width: '100%',
+              maxWidth: '290px',
+              minHeight: '122px',
+              margin: '16px auto',
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'center',
-              position: 'relative',
-              width: '100%'
+              justifyContent: 'center'
             }}
           >
-            <motion.div
-              key={loveKey}
-              animate={loveKey > 0 ? { scale: [1, 1.24, 0.96, 1.06, 1] } : { scale: [1, 1.05, 1] }}
-              transition={
-                loveKey > 0
-                  ? { duration: 0.55, ease: 'easeOut' }
-                  : { repeat: Infinity, duration: 2.8, ease: 'easeInOut' }
-              }
+            {/* Background tilted card */}
+            <div
+              aria-hidden="true"
               style={{
-                width: '82px',
-                height: '82px',
-                borderRadius: '50%',
-                background: 'linear-gradient(135deg, #fde8ee 0%, #e8f1fb 100%)',
-                border: '1px solid rgba(238, 183, 199, 0.6)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxShadow: '0 10px 24px -10px rgba(212, 135, 162, 0.35)'
+                position: 'absolute',
+                inset: '4px 6px',
+                borderRadius: '16px',
+                background: '#f5eef9',
+                border: '1px solid rgba(198, 181, 227, 0.45)',
+                transform: 'rotate(-2.5deg)'
               }}
-            >
-              <PastelHeart size={40} color="#EC9FB6" />
-            </motion.div>
-            {loveCount > 0 && (
-              <span
+            />
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={complimentIdx}
+                initial={{ opacity: 0, y: 14, rotate: 2, scale: 0.94 }}
+                animate={{ opacity: 1, y: 0, rotate: 0.6, scale: 1 }}
+                exit={{ opacity: 0, y: -12, rotate: -2, scale: 0.95 }}
+                transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
                 style={{
-                  position: 'absolute',
-                  top: '14px',
-                  right: '24%',
+                  position: 'relative',
+                  zIndex: 2,
+                  width: '100%',
+                  minHeight: '112px',
+                  padding: '20px 18px',
+                  borderRadius: '16px',
                   background: '#fffdfa',
-                  border: '1px solid rgba(238, 183, 199, 0.65)',
-                  borderRadius: '999px',
-                  padding: '2px 10px',
-                  fontSize: '0.75rem',
-                  fontWeight: 600,
-                  color: 'var(--pink-deep)',
-                  boxShadow: 'var(--shadow-soft)'
+                  border: '1px solid rgba(213, 184, 134, 0.48)',
+                  boxShadow: '0 10px 22px -12px rgba(74, 62, 54, 0.16)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px'
                 }}
               >
-                +{loveCount} {loveCount === 1 ? 'hug' : 'hugs'}
-              </span>
-            )}
+                <SparkleIcon size={13} color="#D5B886" />
+                <p
+                  className="handwritten"
+                  style={{
+                    fontSize: complimentIdx === -1 ? '1.3rem' : '1.48rem',
+                    lineHeight: 1.32,
+                    color: complimentIdx === -1 ? 'var(--ink-muted)' : 'var(--blue-ink)'
+                  }}
+                >
+                  {complimentIdx === -1
+                    ? 'Tap below to reveal a little note...'
+                    : COMPLIMENTS[complimentIdx]}
+                </p>
+              </motion.div>
+            </AnimatePresence>
           </div>
 
-          <div>
-            <button type="button" className="btn-primary-pastel" onClick={handleSendLove}>
-              Send Some Love 💗
-            </button>
-            <div style={{ minHeight: '32px', marginTop: '12px' }}>
-              <AnimatePresence mode="wait">
-                {loveCount > 0 && (
-                  <motion.p
-                    key={loveCount}
-                    className="handwritten"
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    style={{ fontSize: '1.28rem', color: 'var(--pink-deep)' }}
-                  >
-                    {LOVE_NOTES[(loveCount - 1) % LOVE_NOTES.length]}
-                  </motion.p>
-                )}
-              </AnimatePresence>
-            </div>
-          </div>
+          <button type="button" className="btn-primary-pastel" onClick={handleNextCompliment}>
+            One More Surprise? 🥹
+          </button>
         </motion.div>
 
-        {/* 3. Pastel Flower Garden */}
+        {/* 3. Wide Pastel Flower Garden */}
         <motion.div
-          className="stationery-card"
+          className="stationery-card surprises-wide-card"
           initial={{ opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6, delay: 0.12 }}
           style={{
-            padding: '28px 20px 26px',
+            padding: '30px clamp(18px, 4vw, 34px) 28px',
             textAlign: 'center',
             position: 'relative',
             background: 'linear-gradient(180deg, #fffefb 0%, #f5f9f6 100%)',
@@ -470,14 +437,14 @@ export default function InteractiveSurprises({ teddyWelcomeImg, teddyHappyImg })
         >
           <span
             className="washi-tape washi-lavender"
-            style={{ top: '-10px', left: '50%', transform: 'translateX(-50%) rotate(2deg)', width: '74px' }}
+            style={{ top: '-10px', left: '50%', transform: 'translateX(-50%) rotate(1.5deg)', width: '82px' }}
           />
           <div>
-            <h3 className="display-title" style={{ fontSize: '1.52rem', marginBottom: '4px' }}>
+            <h3 className="display-title" style={{ fontSize: '1.58rem', marginBottom: '4px' }}>
               Little Pastel Garden
             </h3>
-            <p style={{ fontSize: '0.86rem', color: 'var(--ink-muted)' }}>
-              Tap each flower to watch it bloom
+            <p style={{ fontSize: '0.88rem', color: 'var(--ink-muted)' }}>
+              Tap each flower to watch it bloom &amp; invite a butterfly
             </p>
           </div>
 
@@ -486,11 +453,12 @@ export default function InteractiveSurprises({ teddyWelcomeImg, teddyHappyImg })
             style={{
               position: 'relative',
               width: '100%',
-              height: '154px',
-              margin: '8px 0 6px',
-              borderRadius: '18px',
+              maxWidth: '640px',
+              height: '168px',
+              margin: '16px auto 14px',
+              borderRadius: '20px',
               background:
-                'linear-gradient(180deg, rgba(234,243,251,0.45) 0%, rgba(255,253,248,0.4) 72%, rgba(226,238,224,0.65) 100%)',
+                'linear-gradient(180deg, rgba(234,243,251,0.48) 0%, rgba(255,253,248,0.42) 72%, rgba(226,238,224,0.68) 100%)',
               border: '1px solid rgba(196, 212, 194, 0.45)',
               overflow: 'hidden'
             }}
@@ -500,10 +468,10 @@ export default function InteractiveSurprises({ teddyWelcomeImg, teddyHappyImg })
               {butterflies.map((b) => (
                 <motion.div
                   key={b.id}
-                  initial={{ left: `${b.startX}%`, bottom: '68px', opacity: 0, scale: 0.6 }}
+                  initial={{ left: `${b.startX}%`, bottom: '74px', opacity: 0, scale: 0.6 }}
                   animate={{
                     left: `${Math.min(88, Math.max(8, b.startX + (Math.random() > 0.5 ? 14 : -14)))}%`,
-                    bottom: '132px',
+                    bottom: '146px',
                     opacity: [0, 1, 1, 0],
                     scale: [0.6, 1, 0.9]
                   }}
@@ -519,6 +487,7 @@ export default function InteractiveSurprises({ teddyWelcomeImg, teddyHappyImg })
             {/* Flowers */}
             <svg
               viewBox="0 0 320 150"
+              preserveAspectRatio="xMidYMax slice"
               style={{ width: '100%', height: '100%', display: 'block' }}
               role="group"
               aria-label="Interactive pastel flower garden"
@@ -608,7 +577,7 @@ export default function InteractiveSurprises({ teddyWelcomeImg, teddyHappyImg })
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', justifyContent: 'center' }}>
-            <span className="handwritten" style={{ fontSize: '1.22rem', color: 'var(--sage)' }}>
+            <span className="handwritten" style={{ fontSize: '1.26rem', color: 'var(--sage)' }}>
               {bloomedIds.length === GARDEN_FLOWERS.length
                 ? 'Every flower bloomed for you! 🌸'
                 : `${bloomedIds.length} of ${GARDEN_FLOWERS.length} in bloom`}
@@ -618,115 +587,12 @@ export default function InteractiveSurprises({ teddyWelcomeImg, teddyHappyImg })
                 type="button"
                 className="btn-soft-paper"
                 onClick={handleBloomAll}
-                style={{ padding: '6px 14px', fontSize: '0.8rem' }}
+                style={{ padding: '7px 16px', fontSize: '0.82rem' }}
               >
                 Bloom all
               </button>
             )}
           </div>
-        </motion.div>
-
-        {/* 4. Random Compliments */}
-        <motion.div
-          className="stationery-card"
-          initial={{ opacity: 0, y: 22 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, delay: 0.16 }}
-          style={{
-            padding: '28px 22px 26px',
-            textAlign: 'center',
-            position: 'relative',
-            background: 'linear-gradient(180deg, #fffefb 0%, #f7f3fb 100%)',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'space-between'
-          }}
-        >
-          <span
-            className="washi-tape washi-blue"
-            style={{ top: '-10px', right: '28px', transform: 'rotate(-4deg)', width: '68px' }}
-          />
-          <div>
-            <h3 className="display-title" style={{ fontSize: '1.52rem', marginBottom: '4px' }}>
-              Little Note Cards
-            </h3>
-            <p style={{ fontSize: '0.86rem', color: 'var(--ink-muted)' }}>
-              A gentle reminder made just for you
-            </p>
-          </div>
-
-          {/* Stacked stationery reveal card */}
-          <div
-            style={{
-              position: 'relative',
-              width: '100%',
-              maxWidth: '280px',
-              minHeight: '116px',
-              margin: '14px auto',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
-            }}
-          >
-            {/* Background tilted card */}
-            <div
-              aria-hidden="true"
-              style={{
-                position: 'absolute',
-                inset: '4px 6px',
-                borderRadius: '16px',
-                background: '#f5eef9',
-                border: '1px solid rgba(198, 181, 227, 0.45)',
-                transform: 'rotate(-2.5deg)'
-              }}
-            />
-
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={complimentIdx}
-                initial={{ opacity: 0, y: 14, rotate: 2, scale: 0.94 }}
-                animate={{ opacity: 1, y: 0, rotate: 0.6, scale: 1 }}
-                exit={{ opacity: 0, y: -12, rotate: -2, scale: 0.95 }}
-                transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-                style={{
-                  position: 'relative',
-                  zIndex: 2,
-                  width: '100%',
-                  minHeight: '108px',
-                  padding: '20px 18px',
-                  borderRadius: '16px',
-                  background: '#fffdfa',
-                  border: '1px solid rgba(213, 184, 134, 0.48)',
-                  boxShadow: '0 10px 22px -12px rgba(74, 62, 54, 0.16)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px'
-                }}
-              >
-                <SparkleIcon size={13} color="#D5B886" />
-                <p
-                  className="handwritten"
-                  style={{
-                    fontSize: complimentIdx === -1 ? '1.3rem' : '1.46rem',
-                    lineHeight: 1.32,
-                    color: complimentIdx === -1 ? 'var(--ink-muted)' : 'var(--blue-ink)'
-                  }}
-                >
-                  {complimentIdx === -1
-                    ? 'Tap below to reveal a little note...'
-                    : COMPLIMENTS[complimentIdx]}
-                </p>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          <button type="button" className="btn-primary-pastel" onClick={handleNextCompliment}>
-            One More Surprise? 🥹
-          </button>
         </motion.div>
       </div>
     </section>

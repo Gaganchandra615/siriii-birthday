@@ -7,11 +7,17 @@ import teddyHeartImg from './assets/teddy-heart.jpg';
 import cakeImg from './assets/pastel-cake.jpg';
 import balloonsImg from './assets/pastel-balloons.jpg';
 import bouquetImg from './assets/pastel-bouquet.jpg';
+import siriiiLavenderImg from './assets/siriii-lavender.jpg';
+import siriiiBwImg from './assets/siriii-bw.jpg';
+import siriiiPinkImg from './assets/siriii-pink.jpg';
 
 import { MusicToggle } from './components/DecorativeAccents';
+import AmbientBackground from './components/AmbientBackground';
 import WelcomeScreen from './components/WelcomeScreen';
 import GiftScreen from './components/GiftScreen';
 import BirthdayHero from './components/BirthdayHero';
+import BirthdayCountdown from './components/BirthdayCountdown';
+import SiriiiGallery from './components/SiriiiGallery';
 import InteractiveSurprises from './components/InteractiveSurprises';
 import PersonalLetter from './components/PersonalLetter';
 import BirthdayCake from './components/BirthdayCake';
@@ -44,19 +50,30 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Preload all watercolor illustrations so transitions feel seamless
+  // Preload all watercolor illustrations & photos so transitions feel seamless
   useEffect(() => {
-    [teddyWelcomeImg, teddyHappyImg, teddyHeartImg, cakeImg, balloonsImg, bouquetImg].forEach(
-      (src) => {
-        const img = new Image();
-        img.src = src;
-      }
-    );
+    [
+      teddyWelcomeImg,
+      teddyHappyImg,
+      teddyHeartImg,
+      cakeImg,
+      balloonsImg,
+      bouquetImg,
+      siriiiLavenderImg,
+      siriiiBwImg,
+      siriiiPinkImg
+    ].forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
   }, []);
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="app-canvas">
+        {/* Dreamy animated pastel watercolor backdrop */}
+        <AmbientBackground />
+
         {/* Always-accessible delicate music ON/OFF toggle */}
         <MusicToggle isPlaying={musicPlaying} onToggle={handleMusicToggle} />
 
@@ -93,6 +110,14 @@ export default function App() {
                 bouquetImg={bouquetImg}
                 teddyHappyImg={teddyHappyImg}
                 cakeImg={cakeImg}
+              />
+
+              <BirthdayCountdown />
+
+              <SiriiiGallery
+                lavenderImg={siriiiLavenderImg}
+                bwImg={siriiiBwImg}
+                pinkImg={siriiiPinkImg}
               />
 
               <InteractiveSurprises
