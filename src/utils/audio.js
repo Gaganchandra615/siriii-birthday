@@ -327,6 +327,62 @@ class BirthdaySoundEngine {
     this.playTone(587.33, 0, 0.18, 0.055, 'sine');
     this.playTone(783.99, 0.06, 0.25, 0.055, 'sine');
   }
+
+  // Soft celebratory rocket whoosh for crackers animation
+  playRocketWhoosh() {
+    if (this.isMuted) return;
+    const ctx = this.ensureContext();
+    if (!ctx || !this.sfxGain) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(220, now);
+    osc.frequency.exponentialRampToValueAtTime(640, now + 0.26);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.035, now + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+    osc.connect(gain);
+    gain.connect(this.sfxGain);
+    osc.start(now);
+    osc.stop(now + 0.32);
+  }
+
+  // Gentle firework / cracker burst pop + shimmer
+  playCrackerBurst() {
+    if (this.isMuted) return;
+    const ctx = this.ensureContext();
+    if (!ctx || !this.sfxGain) return;
+    const now = ctx.currentTime;
+
+    const bufLen = Math.floor(ctx.sampleRate * 0.28);
+    const buffer = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufLen; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufLen, 1.8);
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(1400, now);
+    filter.frequency.exponentialRampToValueAtTime(280, now + 0.26);
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.11, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.sfxGain);
+    noise.start(now);
+
+    // Subtle sparkle crackle ping
+    const shimmer = [880, 1174.66, 1567.98][Math.floor(Math.random() * 3)];
+    this.playTone(shimmer, 0.04, 0.24, 0.028, 'sine');
+  }
 }
 
 export const soundEngine = new BirthdaySoundEngine();

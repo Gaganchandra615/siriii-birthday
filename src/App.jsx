@@ -13,10 +13,10 @@ import siriiiPinkImg from './assets/siriii-pink.jpg';
 
 import { MusicToggle } from './components/DecorativeAccents';
 import AmbientBackground from './components/AmbientBackground';
+import CountdownGate from './components/CountdownGate';
 import WelcomeScreen from './components/WelcomeScreen';
 import GiftScreen from './components/GiftScreen';
 import BirthdayHero from './components/BirthdayHero';
-import BirthdayCountdown from './components/BirthdayCountdown';
 import SiriiiGallery from './components/SiriiiGallery';
 import InteractiveSurprises from './components/InteractiveSurprises';
 import PersonalLetter from './components/PersonalLetter';
@@ -25,7 +25,8 @@ import FinalScreen from './components/FinalScreen';
 import { soundEngine } from './utils/audio';
 
 export default function App() {
-  const [stage, setStage] = useState('welcome'); // 'welcome' | 'gift' | 'celebration'
+  // Starts on the 1st-screen Countdown Gate → Crackers Fireworks → Welcome → Gift → Celebration
+  const [stage, setStage] = useState('countdown'); // 'countdown' | 'welcome' | 'gift' | 'celebration'
   const [musicPlaying, setMusicPlaying] = useState(false);
 
   const handleMusicToggle = () => {
@@ -33,8 +34,13 @@ export default function App() {
     setMusicPlaying(playingNow);
   };
 
+  const handleCountdownEnter = () => {
+    setMusicPlaying(!soundEngine.isMuted && soundEngine.isPlaying);
+    setStage('welcome');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleAcceptWelcome = () => {
-    // Sync music pill state since YES started the gentle birthday track
     setMusicPlaying(!soundEngine.isMuted && soundEngine.isPlaying);
     setStage('gift');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -46,7 +52,7 @@ export default function App() {
   };
 
   const handleReplay = () => {
-    setStage('welcome');
+    setStage('countdown');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -78,6 +84,16 @@ export default function App() {
         <MusicToggle isPlaying={musicPlaying} onToggle={handleMusicToggle} />
 
         <AnimatePresence mode="wait">
+          {stage === 'countdown' && (
+            <CountdownGate
+              key="screen-countdown"
+              teddyWelcomeImg={teddyWelcomeImg}
+              teddyHappyImg={teddyHappyImg}
+              bouquetImg={bouquetImg}
+              onEnter={handleCountdownEnter}
+            />
+          )}
+
           {stage === 'welcome' && (
             <WelcomeScreen
               key="screen-welcome"
@@ -111,8 +127,6 @@ export default function App() {
                 teddyHappyImg={teddyHappyImg}
                 cakeImg={cakeImg}
               />
-
-              <BirthdayCountdown />
 
               <SiriiiGallery
                 lavenderImg={siriiiLavenderImg}
